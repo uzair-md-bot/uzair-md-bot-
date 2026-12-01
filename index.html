@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UZAIR MD BOT</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#07111f;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+.container{
+width:100%;
+max-width:420px;
+background:#111f32;
+padding:28px;
+border-radius:18px;
+text-align:center;
+border:1px solid #263b55;
+}
+.logo{font-size:45px}
+h1{color:#19d69b}
+p{color:#aab9ca}
+input{
+width:100%;
+padding:14px;
+margin:9px 0;
+border-radius:9px;
+border:1px solid #354c66;
+background:#07111f;
+color:white;
+font-size:16px;
+}
+button{
+width:100%;
+padding:14px;
+margin-top:12px;
+border:0;
+border-radius:9px;
+background:#13c991;
+color:#061b16;
+font-weight:bold;
+font-size:16px;
+}
+.option{
+background:#1b3048;
+padding:18px;
+margin-top:15px;
+border-radius:12px;
+}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<div class="container">
+<div class="logo">🤖</div>
+<h1>UZAIR MD BOT</h1>
+<p>Welcome to Official Bot Website</p>
+
+<div id="login">
+<h2>Login Account</h2>
+<input id="username" placeholder="Enter Username">
+<input id="password" type="password" placeholder="Enter Password">
+<button onclick="login()">LOGIN</button>
+<p id="message"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+<h2>Welcome!</h2>
+<div class="option">
+<h3>📱 WhatsApp Bot</h3>
+<button onclick="alert('WhatsApp Bot setup coming next!')">OPEN WHATSAPP BOT</button>
+</div>
+<div class="option">
+<h3>🤖 MD Bot</h3>
+<button onclick="alert('MD Bot setup coming next!')">OPEN MD BOT</button>
+</div>
+<button onclick="logout()">LOGOUT</button>
+</div>
+
+<p>© 2026 UZAIR MD BOT</p>
+</div>
+
+<script>
+function login(){
+let u=document.getElementById("username").value;
+let p=document.getElementById("password").value;
+if(u==="uzair" && p==="12345"){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+}else{
+document.getElementById("message").innerText="Invalid Login!";
+}
+}
+function logout(){
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
