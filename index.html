@@ -8,105 +8,121 @@
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#07111f;
-color:white;
-display:flex;
-justify-content:center;
-align-items:center;
-min-height:100vh;
-padding:20px;
+  margin:0;background:#10131c;color:white;
+  font-family:Arial,sans-serif;text-align:center;
+  padding:25px 15px
 }
 .container{
-width:100%;
-max-width:420px;
-background:#111f32;
-padding:28px;
-border-radius:18px;
-text-align:center;
-border:1px solid #263b55;
+  max-width:430px;margin:35px auto;
+  background:#1d2330;padding:25px;
+  border-radius:18px
 }
-.logo{font-size:45px}
-h1{color:#19d69b}
-p{color:#aab9ca}
+h1{color:#20d99a}
 input{
-width:100%;
-padding:14px;
-margin:9px 0;
-border-radius:9px;
-border:1px solid #354c66;
-background:#07111f;
-color:white;
-font-size:16px;
+  width:100%;padding:14px;margin:10px 0;
+  border:0;border-radius:8px;font-size:16px
 }
 button{
-width:100%;
-padding:14px;
-margin-top:12px;
-border:0;
-border-radius:9px;
-background:#13c991;
-color:#061b16;
-font-weight:bold;
-font-size:16px;
+  width:100%;padding:14px;margin:8px 0;
+  border:0;border-radius:8px;
+  background:#20d99a;color:#10131c;
+  font-size:16px;font-weight:bold
 }
-.option{
-background:#1b3048;
-padding:18px;
-margin-top:15px;
-border-radius:12px;
-}
-.hidden{display:none}
+.secondary{background:#4777f5;color:white}
+.danger{background:#e74c3c;color:white}
+#qr{max-width:230px;width:100%;margin:15px auto}
+#result{overflow-wrap:anywhere;color:#20d99a}
 </style>
 </head>
 <body>
-
 <div class="container">
-<div class="logo">🤖</div>
-<h1>UZAIR MD BOT</h1>
-<p>Welcome to Official Bot Website</p>
+  <h1>UZAIR MD BOT</h1>
+  <p>WhatsApp Bot Dashboard</p>
 
-<div id="login">
-<h2>Login Account</h2>
-<input id="username" placeholder="Enter Username">
-<input id="password" type="password" placeholder="Enter Password">
-<button onclick="login()">LOGIN</button>
-<p id="message"></p>
-</div>
+  <input id="key" type="password"
+  placeholder="Admin API Key">
 
-<div id="dashboard" class="hidden">
-<h2>Welcome!</h2>
-<div class="option">
-<h3>📱 WhatsApp Bot</h3>
-<button onclick="alert('WhatsApp Bot setup coming next!')">OPEN WHATSAPP BOT</button>
-</div>
-<div class="option">
-<h3>🤖 MD Bot</h3>
-<button onclick="alert('MD Bot setup coming next!')">OPEN MD BOT</button>
-</div>
-<button onclick="logout()">LOGOUT</button>
-</div>
+  <button onclick="startBot()">Start WhatsApp</button>
 
-<p>© 2026 UZAIR MD BOT</p>
+  <input id="phone" type="tel"
+  placeholder="Phone with country code">
+
+  <button class="secondary" onclick="pairBot()">
+  Pairing Code Login
+  </button>
+
+  <button class="secondary" onclick="getQR()">
+  QR Code Login
+  </button>
+
+  <img id="qr" hidden>
+
+  <h3 id="result">Disconnected</h3>
+
+  <button class="danger" onclick="logoutBot()">
+  Logout WhatsApp
+  </button>
 </div>
 
 <script>
-function login(){
-let u=document.getElementById("username").value;
-let p=document.getElementById("password").value;
-if(u==="uzair" && p==="12345"){
-document.getElementById("login").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
-}else{
-document.getElementById("message").innerText="Invalid Login!";
+const headers = () => ({
+  "Content-Type":"application/json",
+  "x-admin-key":document.getElementById("key").value
+});
+
+async function api(url, method="GET", data={}) {
+  const response = await fetch("/api/whatsapp/"+url,{
+    method,
+    headers:headers(),
+    body:method==="POST"?JSON.stringify(data):undefined
+  });
+  const result=await response.json();
+  if(!response.ok) throw new Error(result.error||"Request failed");
+  return result;
 }
+
+async function startBot(){
+  try{
+    const r=await api("start","POST");
+    document.getElementById("result").innerText=r.message;
+  }catch(e){showError(e)}
 }
-function logout(){
-document.getElementById("dashboard").classList.add("hidden");
-document.getElementById("login").classList.remove("hidden");
+
+async function pairBot(){
+  try{
+    const phone=document.getElementById("phone").value;
+    const r=await api("pair","POST",{phone});
+    document.getElementById("result").innerText=
+      "Pairing Code: "+r.pairingCode;
+  }catch(e){showError(e)}
+}
+
+async function getQR(){
+  try{
+    await api("start","POST");
+    const r=await api("qr");
+    if(r.qr){
+      const img=document.getElementById("qr");
+      img.src=r.qr;
+      img.hidden=false;
+      document.getElementById("result").innerText="Scan QR Code";
+    }else{
+      document.getElementById("result").innerText=r.message;
+    }
+  }catch(e){showError(e)}
+}
+
+async function logoutBot(){
+  try{
+    const r=await api("logout","POST");
+    document.getElementById("qr").hidden=true;
+    document.getElementById("result").innerText=r.message;
+  }catch(e){showError(e)}
+}
+
+function showError(e){
+  document.getElementById("result").innerText=e.message;
 }
 </script>
-
 </body>
 </html>
