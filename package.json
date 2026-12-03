@@ -2,14 +2,17 @@
 {
   "name": "uzair-md-bot",
   "version": "1.0.0",
-  "description": "UZAIR MD BOT Backend",
+  "description": "UZAIR MD BOT WhatsApp Bot",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.18",
     "express": "^5.1.0",
     "cors": "^2.8.5",
-    "dotenv": "^16.4.7"
+    "dotenv": "^16.4.7",
+    "qrcode": "^1.5.4",
+    "pino": "^9.6.0"
   }
 }
